@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="../releases.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -24,9 +25,13 @@
     <img class="icon" src="assets/icon.png" alt="Privacy Agent app icon">
     <h1>Cookie pop-ups answered. Ads and trackers blocked.</h1>
     <p class="lead">Privacy Agent is a Safari extension. Tell it once which cookies you allow, and it answers consent banners for you while it blocks ads and trackers. Free, with no subscription and no account, and everything runs on your device.</p>
-    <!-- When the app is live, replace href="#" with the App Store link (apps.apple.com/app/id…) and change the text to "Download on the App Store". -->
-    <a class="cta" href="#">Coming soon to the App Store</a>
+    <!-- The App Store and TestFlight links, versions and dates come from /releases.js. -->
+    <div class="ctas">
+      <a class="cta" href="#" data-app-store>Coming soon to the App Store</a>
+      <a class="cta cta-beta" href="#" data-testflight hidden>Join the TestFlight Beta</a>
+    </div>
     <p class="cta-note">For Safari on iPhone, iPad and Mac</p>
+    <dl class="release" data-release="privacy-agent" hidden></dl>
   </div>
   <div class="shots">
     <img src="assets/01-settings.jpg" alt="Privacy Agent main screen: switched on, 1,204 ads and 3,912 trackers blocked, 85 cookie banners handled, and switches to block ads and trackers">

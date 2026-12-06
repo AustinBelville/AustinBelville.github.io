@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="../releases.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -24,9 +25,13 @@
     <img class="icon" src="assets/icon.png" alt="Nestling app icon">
     <h1>The baby log your whole family shares</h1>
     <p class="lead">Log feeds, sleep and diapers in a tap, and see at a glance when your baby last ate, slept or was changed. Free, with no ads, no subscription and no account.</p>
-    <!-- When the app is live, replace href="#" with the App Store link (apps.apple.com/app/id…) and change the text to "Download on the App Store". -->
-    <a class="cta" href="#">Coming soon to the App Store</a>
+    <!-- The App Store and TestFlight links, versions and dates come from /releases.js. -->
+    <div class="ctas">
+      <a class="cta" href="#" data-app-store>Coming soon to the App Store</a>
+      <a class="cta cta-beta" href="#" data-testflight hidden>Join the TestFlight Beta</a>
+    </div>
     <p class="cta-note">For iPhone, iPad and Apple Watch</p>
+    <dl class="release" data-release="nestling" hidden></dl>
   </div>
   <div class="shots">
     <img src="assets/01-today.jpg" alt="Today screen showing last fed, last change, a running nap timer and today's totals">

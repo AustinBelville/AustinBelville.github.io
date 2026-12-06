@@ -12,6 +12,7 @@
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script src="../releases.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -24,9 +25,13 @@
     <img class="icon" src="assets/icon.png" alt="Pantry Pal app icon">
     <h1>Know what's in your kitchen, and what to cook with it</h1>
     <p class="lead">Pantry Pal tracks the food you have at home, reminds you before it expires, and suggests meals you can make right now. Free, with no ads, no subscription and no account, and shared with your household through iCloud.</p>
-    <!-- When the app is live, replace href="#" with the App Store link (apps.apple.com/app/id…) and change the text to "Download on the App Store". -->
-    <a class="cta" href="#">Coming soon to the App Store</a>
+    <!-- The App Store and TestFlight links, versions and dates come from /releases.js. -->
+    <div class="ctas">
+      <a class="cta" href="#" data-app-store>Coming soon to the App Store</a>
+      <a class="cta cta-beta" href="#" data-testflight hidden>Join the TestFlight Beta</a>
+    </div>
     <p class="cta-note">For iPhone and iPad</p>
+    <dl class="release" data-release="pantrypal" hidden></dl>
   </div>
   <div class="shots">
     <img src="assets/01-today.jpg" alt="Today screen for Our Kitchen: 25 items on hand, quick ways to add food, a Use Soon list led by expired sour cream, and Cook Tonight suggesting chicken fajitas that use the chicken breast">
