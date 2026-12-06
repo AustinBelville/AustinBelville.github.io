@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Agent Support</title>
+<meta name="description" content="Help with Privacy Agent, including turning on the Safari extension, cookie banner choices, ad and tracker blocking, and how to contact support.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../"><img src="../assets/icon.png" alt="">Privacy Agent</a>
+  <nav><a href="../">Home</a><a href="./" aria-current="page">Support</a><a href="../privacy/">Privacy</a></nav>
+</div></header>
+
+<main class="doc"><div class="wrap narrow">
+  <h1>Support</h1>
+  <p class="meta">Questions, bugs or ideas for Privacy Agent.</p>
+
+  <div class="contact">
+    <p style="margin:0 0 6px">Email us and we'll get back to you, usually within a couple of days:</p>
+    <a class="mail" href="mailto:support@belville.org?subject=Privacy%20Agent%20support">support@belville.org</a>
+    <p class="note" style="margin:10px 0 0">If a banner wasn't answered or a page broke, please include the website's address and whether you were on iPhone, iPad or Mac. That's all we need to look into it.</p>
+  </div>
+
+  <h2>Getting started</h2>
+  <details>
+    <summary>How do I turn Privacy Agent on?</summary>
+    <p><strong>iPhone and iPad</strong></p>
+    <ol>
+      <li>Open <strong>Settings › Apps › Safari › Extensions</strong>. The <strong>Open Settings</strong> button in the app takes you to Settings.</li>
+      <li>Turn on <strong>Privacy Agent</strong>.</li>
+      <li>Under Permissions, set <strong>All Websites</strong> to <strong>Allow</strong>.</li>
+    </ol>
+    <p><strong>Mac</strong></p>
+    <ol>
+      <li>Open <strong>Safari › Settings › Extensions</strong>, or use <strong>Open Safari Extension Settings</strong> in the app.</li>
+      <li>Turn on <strong>Privacy Agent</strong>.</li>
+      <li>Click <strong>Edit Websites…</strong> and set other websites to <strong>Allow</strong>.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>Why does it need access to all websites?</summary>
+    <p>Privacy Agent can only answer a banner or block a request on pages it's allowed to work on. Without access to all websites, Safari asks you site by site. Pages are examined on your device and nothing about them is sent anywhere; see the <a href="../privacy/">privacy policy</a>.</p>
+  </details>
+  <details>
+    <summary>Do I need an account?</summary>
+    <p>No. There's nothing to sign up for.</p>
+  </details>
+  <details>
+    <summary>Do my settings sync between my iPhone and my Mac?</summary>
+    <p>No. Settings, counters and history are kept separately on each device.</p>
+  </details>
+
+  <h2>Cookie banners</h2>
+  <details>
+    <summary>How does Privacy Agent decide what to press?</summary>
+    <p>It uses the three switches under <strong>Allow these cookie categories</strong>: Advertising, Functional, and Performance &amp; analytics.</p>
+    <ul>
+      <li>All three on: it presses Accept all.</li>
+      <li>All three off: it presses Reject all, or "only necessary".</li>
+      <li>A mix: it opens the banner's settings, sets each category and saves.</li>
+    </ul>
+    <p>If a site can't honor a mixed choice, Privacy Agent rejects everything optional rather than accepting it. Strictly necessary cookies are always allowed.</p>
+  </details>
+  <details>
+    <summary>What is "Best-effort handling"?</summary>
+    <p>For banners Privacy Agent doesn't recognize, it looks for a visible cookie or consent pop-up with a clear Reject all or Accept all button and presses the one that matches your choice. It never presses Accept unless all three categories are allowed. Turn it off under <strong>Unknown banners</strong> if you'd rather answer those yourself.</p>
+  </details>
+  <details>
+    <summary>A banner wasn't answered.</summary>
+    <p>Some sites build their own banners, and consent tools change their designs. Check that the extension is on and allowed on all websites, then reload the page. If the banner is still there, email us the website's address so we can add it.</p>
+  </details>
+  <details>
+    <summary>A site keeps showing its banner on every visit.</summary>
+    <p>Sites remember your answer in a cookie. In Private Browsing, or after website data is cleared, the site asks again and Privacy Agent answers again.</p>
+  </details>
+
+  <h2>Blocking ads and trackers</h2>
+  <details>
+    <summary>What gets blocked?</summary>
+    <p><strong>Block ads</strong> stops requests on the EasyList filter list and hides the empty ad slots left behind. <strong>Block trackers</strong> stops analytics and tracking requests on the EasyPrivacy list. Both switches are in the app and in the Privacy Agent button in Safari.</p>
+  </details>
+  <details>
+    <summary>A page looks broken or something won't load.</summary>
+    <p>Open the Privacy Agent button in Safari, turn on <strong>Pause on this site</strong>, and reload the page. Paused sites get no blocking and no banner handling. To resume, turn the switch off again or use <strong>Resume</strong> under <strong>Paused sites</strong> in the app. Please tell us which site it was.</p>
+  </details>
+  <details>
+    <summary>I changed a switch and nothing happened.</summary>
+    <p>Changes apply to pages loaded afterwards. Reload the page.</p>
+  </details>
+  <details>
+    <summary>I still see some ads.</summary>
+    <p>Privacy Agent blocks requests to known ad and tracking addresses and hides known ad slots. Ads served from a site's own servers, ads inside video streams and sponsored posts that are part of the page can still appear.</p>
+  </details>
+  <details>
+    <summary>How are the blocklists updated?</summary>
+    <p>The lists are built into the app, so they're refreshed with app updates. Privacy Agent doesn't download anything while you browse.</p>
+  </details>
+
+  <h2>Activity</h2>
+  <details>
+    <summary>What do the counters show?</summary>
+    <p><strong>Ads blocked</strong> and <strong>Trackers blocked</strong> count the requests stopped, with a list of the 200 busiest sites. <strong>Banners handled</strong> counts the banners answered, with the 200 most recent showing the site, the consent tool, what was pressed and when. The Privacy Agent button in Safari shows the totals and the last five banners.</p>
+  </details>
+  <details>
+    <summary>How do I clear the counters and history?</summary>
+    <p>In the app, open <strong>Ads blocked</strong> or <strong>Banners handled</strong> under Activity and tap <strong>Clear</strong>. Deleting the app removes everything.</p>
+  </details>
+
+  <h2>Acknowledgements</h2>
+  <p>Ad and tracker blocking uses <a href="https://easylist.to/">EasyList and EasyPrivacy</a>, which are maintained by their authors and dual licensed under the GNU General Public License version 3 and the Creative Commons Attribution-ShareAlike 3.0 license. The names of the consent tools Privacy Agent recognizes belong to their owners; Privacy Agent isn't affiliated with them.</p>
+</div></main>
+
+<footer><div class="wrap">
+  <span>© 2026 Austin Belville</span>
+  <nav><a href="../">Home</a><a href="../privacy/">Privacy Policy</a><a href="mailto:support@belville.org">support@belville.org</a></nav>
+</div></footer>
+</body>
+</html>
