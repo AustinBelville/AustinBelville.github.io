@@ -19,18 +19,16 @@
   /* App Store and TestFlight pills, filled in from releases.js */
   .app-card { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; }
   .app-main { flex: 1; min-width: 0; }
-  .release-pills { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; text-align: right; }
+  .release-pills { flex: none; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
   .release-pills:empty { display: none; }
-  .release-item { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-  .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.3; text-decoration: none; white-space: nowrap; }
+  .pill { display: inline-flex; flex-direction: column; align-items: center; padding: 6px 16px; border-radius: 18px; font-size: 14px; font-weight: 600; line-height: 1.3; text-align: center; text-decoration: none; white-space: nowrap; }
   .pill-store { background: var(--accent-soft); color: var(--accent); }
   .pill-beta { background: var(--accent); color: var(--surface); }
   a.pill:hover { filter: brightness(1.08); }
-  .release-meta { font-size: 13px; color: var(--muted); }
-  .release-meta span { white-space: nowrap; }
+  .btn-sub { font-size: 12px; font-weight: 500; opacity: .85; }
   @media (max-width: 600px) {
     .app-card { flex-direction: column; align-items: stretch; }
-    .release-pills, .release-item { align-items: flex-start; text-align: left; }
+    .release-pills { align-items: flex-start; }
   }
 </style>
 </head>

@@ -1,6 +1,6 @@
-// Release info shown on each app's home page (the App Store button, the
-// "Join the TestFlight Beta" button, and the version and date of each build)
-// and as App Store and TestFlight pills on the site's home page.
+// Release info for the App Store and "Join the TestFlight Beta" buttons on each
+// app's home page and the matching pills on the site's home page. Each button
+// shows its version and date on a second line.
 // Update this one file when you ship; leave a value as null to hide it.
 //
 //   link     App Store page (https://apps.apple.com/app/id…) or TestFlight
@@ -41,81 +41,52 @@ window.RELEASES = {
     return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
 
-  // ["Version 1.2 (14)", "Updated Dec 4, 2026"], or [] when nothing is known.
-  function details(version, build, date) {
+  // Fills a button or pill with its label and, when known, a smaller second line
+  // such as "Version 1.2 (14) · Dec 4, 2026".
+  function fill(el, label, version, build, date) {
+    el.textContent = "";
+    var main = document.createElement("span");
+    main.className = "btn-label";
+    main.textContent = label;
+    el.appendChild(main);
     var parts = [];
     if (version) parts.push("Version " + version + (build ? " (" + build + ")" : ""));
     var when = formatDate(date);
-    if (when) parts.push("Updated " + when);
-    return parts;
+    if (when) parts.push(when);
+    if (parts.length) {
+      var sub = document.createElement("span");
+      sub.className = "btn-sub";
+      sub.textContent = parts.join(" · ");
+      el.appendChild(sub);
+    }
   }
 
-  // Adds "Version 1.2 (14) · Updated Dec 4, 2026", keeping each part on one line.
-  function appendParts(el, parts) {
-    parts.forEach(function (part, i) {
-      if (i > 0) el.appendChild(document.createTextNode(" · "));
-      var span = document.createElement("span");
-      span.textContent = part;
-      el.appendChild(span);
-    });
-  }
-
-  function addRow(list, label, parts) {
-    var row = document.createElement("div");
-    var dt = document.createElement("dt");
-    var dd = document.createElement("dd");
-    dt.textContent = label;
-    appendParts(dd, parts);
-    row.appendChild(dt);
-    row.appendChild(dd);
-    list.appendChild(row);
-  }
-
-  // An app's home page: the hero buttons and the version list under them.
-  function renderPage(list) {
-    var info = window.RELEASES[list.getAttribute("data-release")];
+  // An app's home page: the App Store and TestFlight buttons in the hero.
+  function renderPage(box) {
+    var info = window.RELEASES[box.getAttribute("data-release")];
     if (!info) return;
     var store = info.appStore || {};
     var beta = info.testFlight || {};
 
-    var storeButton = document.querySelector("[data-app-store]");
+    var storeButton = box.querySelector("[data-app-store]");
     if (storeButton && store.link) {
       storeButton.href = store.link;
-      storeButton.textContent = "Download on the App Store";
+      fill(storeButton, "Download on the App Store", store.version, null, store.date);
     }
-    var betaButton = document.querySelector("[data-testflight]");
+    var betaButton = box.querySelector("[data-testflight]");
     if (betaButton && beta.link) {
       betaButton.href = beta.link;
+      fill(betaButton, "Join the TestFlight Beta", beta.version, beta.build, beta.date);
       betaButton.hidden = false;
     }
-
-    var storeParts = details(store.version, null, store.date);
-    var betaParts = details(beta.version, beta.build, beta.date);
-    if (storeParts.length || betaParts.length) {
-      addRow(list, "App Store", storeParts.length ? storeParts : ["Coming soon"]);
-    }
-    if (betaParts.length) {
-      addRow(list, "TestFlight beta", betaParts);
-    }
-    list.hidden = !list.firstChild;
   }
 
-  // One pill (a link when there's somewhere to go) with its version line underneath.
-  function addPill(box, kind, text, link, parts) {
-    var item = document.createElement("div");
-    item.className = "release-item";
+  function addPill(box, kind, label, link, version, build, date) {
     var pill = document.createElement(link ? "a" : "span");
     pill.className = "pill pill-" + kind;
-    pill.textContent = text;
     if (link) pill.href = link;
-    item.appendChild(pill);
-    if (parts.length) {
-      var meta = document.createElement("div");
-      meta.className = "release-meta";
-      appendParts(meta, parts);
-      item.appendChild(meta);
-    }
-    box.appendChild(item);
+    fill(pill, label, version, build, date);
+    box.appendChild(pill);
   }
 
   // The site's home page: App Store and TestFlight pills on each app's card.
@@ -125,15 +96,15 @@ window.RELEASES = {
     var store = info.appStore || {};
     var beta = info.testFlight || {};
     addPill(box, "store", store.link ? "App Store" : "App Store · Coming soon", store.link,
-            details(store.version, null, store.date));
+            store.version, null, store.date);
     if (beta.link) {
-      addPill(box, "beta", "Join TestFlight Beta", beta.link, details(beta.version, beta.build, beta.date));
+      addPill(box, "beta", "Join TestFlight Beta", beta.link, beta.version, beta.build, beta.date);
     }
   }
 
   function render() {
-    var list = document.querySelector("[data-release]");
-    if (list) renderPage(list);
+    var box = document.querySelector("[data-release]");
+    if (box) renderPage(box);
     Array.prototype.forEach.call(document.querySelectorAll("[data-release-card]"), renderCard);
   }
 

@@ -107,9 +107,9 @@ footer a { color: var(--muted); }
 .ctas .cta { margin: 0; }
 .cta-beta { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px rgba(255,255,255,.85); }
 .cta-beta:hover { background: rgba(255,255,255,.12); }
-.cta[hidden], .release[hidden] { display: none; }
-.release { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; margin: 14px auto 0; font-size: 14px; color: rgba(255,255,255,.82); }
-.release div { text-align: center; }
-.release dt { display: inline; font-weight: 600; color: #fff; white-space: nowrap; margin-right: 6px; }
-.release dd { display: inline; margin: 0; }
-.release dd span { white-space: nowrap; }
+.ctas .cta[hidden] { display: none; }
+/* Buttons stretch to the same height; a version line sits under the label. */
+.ctas .cta { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; }
+.btn-label { display: block; }
+.btn-sub { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; opacity: .8; white-space: nowrap; }
+.ctas:has(.btn-sub) .cta { padding-top: 9px; padding-bottom: 9px; }
