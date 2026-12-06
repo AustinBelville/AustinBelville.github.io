@@ -15,4 +15,4 @@ To add another app, copy an existing app folder (for example `daybook/`) with it
 
 App home pages show screenshots when a `<div class="shots">` block is present in the hero. Every app page has screenshots now. For a new app, keep the block commented out until its screenshots are in its `assets/` folder.
 
-The App Store and "Join the TestFlight Beta" buttons, and the version and date of each build, come from `releases.js`. When you ship a build, update that app's entry there. Anything left as `null` stays hidden, so an app with no TestFlight link shows no beta button.
+The App Store and "Join the TestFlight Beta" buttons on each app page, the App Store and TestFlight pills on the home page, and the version and date of each build all come from `releases.js`. When you ship a build, update that app's entry there. Anything left as `null` stays hidden, so an app with no TestFlight link shows no beta button.
