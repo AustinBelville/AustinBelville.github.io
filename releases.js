@@ -11,7 +11,7 @@
 
 window.RELEASES = {
   "nestling": {
-    appStore:   { link: null, version: null, date: null },
+    appStore:   { link: "https://apps.apple.com/us/app/nestling-baby-tracker/id6821444890", version: null, date: null },
     testFlight: { link: "https://testflight.apple.com/join/XyQPqrRD", version: "1.5", build: "2", date: "2026-12-03" }
   },
   "daybook": {
