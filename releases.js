@@ -29,6 +29,14 @@ window.RELEASES = {
   "restaurant-roulette": {
     appStore:   { link: null, version: null, date: null },
     testFlight: { link: "https://testflight.apple.com/join/wZrUJr52", version: "1.0", build: "1", date: "2026-12-06" }
+  },
+  "floor-plan": {
+    appStore:   { link: null, version: null, date: null },
+    testFlight: { link: null, version: null, build: null, date: null }
+  },
+  "claude-notes": {
+    appStore:   { link: null, version: null, date: null },
+    testFlight: { link: null, version: null, build: null, date: null }
   }
 };
 
